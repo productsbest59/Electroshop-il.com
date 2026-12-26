@@ -1,3 +1,4 @@
+import {generateProductPages} from './generate-product-pages.mjs';
 import {readdir,readFile,writeFile} from 'node:fs/promises';
 import {execFileSync} from 'node:child_process';
 import {generateArticlePages} from './generate-article-pages.mjs';
@@ -34,7 +35,8 @@ const staticUrls=htmlFiles.map(file=>{const seo=staticSeo.get(file);return{loc:f
 const categories=await rows('electroshop_categories','select=*&active=eq.true&order=sort_order.asc');
 const categoryUrls=categories.map(category=>({loc:fixedCategoryPages.has(category.slug)?`${origin}/${fixedCategoryPages.get(category.slug)}`:`${origin}/shop-category.html?category=${encodeURIComponent(category.slug)}`,lastmod:date(category.updated_at),changefreq:'weekly',priority:'0.8'}));
 const articleUrls=publishedArticles.map(article=>({loc:`${origin}/${articlePage(article.slug)}`,lastmod:date(article.updated_at||article.published_at),changefreq:'monthly',priority:'0.7'}));
-const unique=new Map();for(const item of [...staticUrls,...categoryUrls,{loc:`${origin}/shop-news.html`,changefreq:'weekly',priority:'0.8'},...articleUrls])unique.set(item.loc,item);
+const productUrls=await generateProductPages(origin,fixedCategoryPages);
+const unique=new Map();for(const item of [...staticUrls,...categoryUrls,...productUrls,{loc:`${origin}/shop-news.html`,changefreq:'weekly',priority:'0.8'},...articleUrls])unique.set(item.loc,item);
 const output=`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[...unique.values()].sort((a,b)=>a.loc.localeCompare(b.loc)).map(entry).join('\n')}\n</urlset>\n`;
 await writeFile('sitemap.xml',output,'utf8');
 console.log(`Generated sitemap.xml with ${unique.size} URLs: ${staticUrls.length} static, ${categoryUrls.length} categories, ${articleUrls.length} articles.`);
