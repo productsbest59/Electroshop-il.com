@@ -56,7 +56,7 @@ export async function generateProductPages(origin,categories){
 <meta property="og:image" content="${esc(schema.image?.[0])}">
 <script type="application/ld+json">${json(schema)}</script>`:'<meta name="robots" content="noindex,follow">');
     const main=`<main class="shop-shell">
-<nav class="product-navigation"><a href="${esc(back)}" id="productBack" data-he="חזרה אחורה" data-en="Back">חזרה אחורה</a><a href="index.html" data-he="דף הבית" data-en="Home">דף הבית</a></nav>
+<nav class="product-navigation"><a href="index.html" data-he="דף הבית" data-en="Home">דף הבית</a><a href="shop.html" data-he="כל הקטגוריות" data-en="All categories">כל הקטגוריות</a><a href="${esc(back)}" id="productBack" data-he="חזרה" data-en="Back">חזרה</a></nav>
 <section id="productPage" data-product="${esc(p?.id)}">
 <article class="product-detail-card">
 <div class="product-detail-gallery"><img class="product-detail-main" ${image?'src="'+esc(image)+'"':''} alt="${esc(name)}">
@@ -64,8 +64,8 @@ export async function generateProductPages(origin,categories){
 <div class="product-detail-video-wrap" style="display:none"><video class="product-detail-video" controls playsinline muted preload="metadata"></video><button class="product-detail-video-preview" type="button" aria-label="הפעלת הווידאו"><img alt=""><span aria-hidden="true">▶</span></button></div></div>
 <div class="product-detail-copy"><h1>${esc(name)}</h1>
 <div class="product-detail-price">${available?(prices.length?'החל מ־':'')+'₪'+price:''}</div>
-<div class="product-description">${esc(text)}</div><div class="product-detail-options variant-fields"></div>
-<button class="button product-detail-add" type="button" disabled>הוספה לעגלה</button></div></article></section>
+<div class="product-detail-options variant-fields"></div>
+<button class="button product-detail-add" type="button" disabled>טוען אפשרויות רכישה…</button><div class="product-description">${esc(text)}</div></div></article></section>
 <p id="productStatus" role="status"></p></main>`;
     await writeFile(p?decodeURIComponent(links[p.id]):'shop-product.html',template.replace(/<title>.*?<\/title>/,()=>head).replace(/<main\b[\s\S]*?<\/main>/,()=>main));
     if(p)urls.push({loc:url,priority:'0.8',changefreq:'weekly'});
