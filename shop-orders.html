@@ -67,6 +67,47 @@
   .orders-toolbar { grid-template-columns:minmax(0,1fr) }
 }
 </style>
+<style id="orders-touch-v2">
+.filter-button { display:none }
+@media(max-width:1150px) {
+  body { background:#f3f4f6!important }
+  .admin-shell { padding:12px!important; margin:0 auto!important; max-width:760px!important }
+  .admin-shell .admin-top { padding:14px 8px!important; margin:0!important; background:none!important; border:none!important; box-shadow:none!important }
+  .admin-shell .electroshop-page-navigation { padding:6px 0!important; margin:0!important }
+  .admin-top h1 { font:800 26px/1.4 Arial!important; color:#201d18!important; margin:0!important }
+  .admin-top p {display:none}
+  .orders-toolbar { grid-template-columns:minmax(0,1fr) auto!important; margin:4px 0 14px; gap:8px }
+  .orders-toolbar #orderSearch { grid-column:1; padding:0 12px }
+  .orders-toolbar .filter-button {display:block; padding:0 16px; font:bold 16px Arial; background:#24201b;color:white;border:0;border-radius:12px}
+  .orders-toolbar :is(input,select) { min-height:50px; background:white!important; color:#211d18!important; border:1px solid #ccc!important; border-radius:12px }
+  #orderSearch::placeholder {color:#686562}
+  .orders-toolbar > :is(label,select) {grid-column:1/-1;color:#211d18}
+  .orders-toolbar .filter-button[aria-expanded=false] ~ * { display:none!important }
+  #orderList.orders-list { background:transparent!important;border:0!important;box-shadow:none!important;overflow:visible!important;margin:0!important }
+  #orderList .order-card.compact { gap:12px!important; padding:16px!important; background:#201e1b!important; border:0!important; border-radius:18px!important; box-shadow:0 3px 8px #1111!important }
+  #orderList .order-cell.order-number { direction:ltr; text-align:right; font-size:20px; color:#ffcf6a }
+  #orderList .order-number::before {display:none}
+  #orderList .order-number + div { border-top:1px solid #ffffff26; padding-top:10px }
+  #orderList .order-cell a { display:inline-flex;align-items:center;min-height:44px;direction:ltr;font-weight:bold }
+  #orderList .order-status { padding:9px 12px; font-size:15px }
+  #orderList .order-row-actions { display:contents }
+  #orderList .order-row-actions .order-toggle { grid-column:1/-1; grid-row:5; width:100%;height:54px;background:#ffb632;color:#1c160c;border:0;border-radius:12px;font:bold 17px Arial }
+  #orderList .order-delete {display:none}
+  #orderList .open .order-delete {display:block;grid-column:1/-1;grid-row:8;width:100%;height:48px;font-size:16px}
+  #orderList .open .order-delete::after {content:" מחיקת הזמנה"}
+  #orderList .quick-status-cell {grid-row:6}
+  #orderList .customer-delivery {margin:0 0 10px;text-align:center}
+  #orderList .order-details {grid-row:7;padding:8px;border-radius:12px}
+  #orderList :is(select,input,textarea,.save-order) {min-height:52px;touch-action:manipulation}
+  #orderList button {touch-action:manipulation}
+  #orderList .order-controls {gap:14px!important}
+  #orderList .order-controls label {font-size:15px}
+  #orderList .ordered-items small {font-size:15px}
+  body .unified-menu-toggle {position:absolute!important;top:calc(10px + env(safe-area-inset-top))!important; width:46px!important;height:46px!important}
+  body #a11yFab {position:absolute!important;top:calc(10px + env(safe-area-inset-top))!important;left:10px!important;right:auto!important;bottom:auto!important;width:46px!important;height:46px!important;border-radius:50%!important}
+  body .admin-shell {padding-top:8px!important}
+}
+</style>
 </head>
 <body><a class="mobile-brand" href="index.html" aria-label="אלקטרושופ  דף הבית"><img src="images/logo.webp" alt="אלקטרושופ" width="64" height="64" decoding="async"></a>
   <header class="electroshop-header"><a class="electroshop-header-brand" href="index.html" aria-label="אלקטרושופ  דף הבית"><img src="images/logo.webp" alt="לוגו אלקטרושופ" width="96" height="96" decoding="async"><span><strong data-he="אלקטרושופ" data-en="Electroshop">אלקטרושופ</strong><span data-he="מעבדת סלולר ואביזרים" data-en="Phone repairs and accessories">מעבדת סלולר ואביזרים</span></span></a><nav class="electroshop-header-links" aria-label="ניווט ראשי"><a href="index.html" data-he="דף הבית" data-en="Home">דף הבית</a><a href="shop.html" data-he="החנות שלנו" data-en="Our store">החנות שלנו</a></nav><div class="electroshop-header-actions">
@@ -81,7 +122,8 @@
       <div><h1>ניהול הזמנות</h1><p>בחירת הלקוח במשלוח או באיסוף עצמי מוצגת בנפרד ממצב התשלום והטיפול בהזמנה</p></div>
     </div>
     <div class="orders-toolbar">
-      <input id="orderSearch" type="search" placeholder="חיפוש לפי מספר הזמנה, שם, טלפון או אימייל">
+      <input id="orderSearch" type="search" placeholder="חיפוש הזמנה או לקוח" aria-label="חיפוש לפי מספר הזמנה, שם, טלפון או אימייל">
+      <button class="filter-button" type="button" aria-expanded="false">סינון ▾</button>
       <label class="date-filter" style="display:flex;align-items:center;gap:8px"><span>תאריך</span><input id="orderDate" type="date" aria-label="סינון לפי תאריך"></label>
       <select id="paymentFilter"><option value="">כל מצבי התשלום</option><option value="paid">שולם</option><option value="pending">ממתין לתשלום</option><option value="failed">נכשל</option><option value="refunded">הוחזר</option></select>
       <select id="deliveryFilter" aria-label="סינון לפי בחירת הלקוח באופן קבלת ההזמנה"><option value="">כל אופני הקבלה</option><option value="pickup">איסוף עצמי — בחירת הלקוח</option><option value="shipping">משלוח — בחירת הלקוח</option></select>
@@ -92,6 +134,18 @@
   </main>
   
   <style>.customer-delivery{display:block;margin:7px 0;padding:6px 8px;border:1px solid #867345;border-radius:8px;background:#262017;color:#ffe2a0;font:700 .75rem/1.5 Arial,sans-serif}.customer-delivery.pickup{border-color:#46bfa9;background:#103d36;color:#c6fff1}.orders-toolbar{grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}</style>
+  <script>
+    const filtersButton = document.querySelector('.filter-button');
+    function showFilterCount() {
+      const count = [...document.querySelectorAll('.orders-toolbar select,#orderDate')].filter(field=>field.value).length;
+      filtersButton.textContent = 'סינון' + (count ? ' ('+count+')' : '') + (filtersButton.getAttribute("aria-expanded")==='true'?' ▴':' ▾');
+    }
+    filtersButton.onclick = () => {
+      filtersButton.setAttribute('aria-expanded',String(filtersButton.getAttribute('aria-expanded')!=='true'));
+      showFilterCount();
+    };
+    filtersButton.parentElement.addEventListener('change',showFilterCount);
+  </script>
   <script src="shop-admin-orders.js?v=delivery-choice-1"></script>
 <div class="a11y-backdrop" id="a11yBackdrop"></div>
 
@@ -190,5 +244,5 @@
       </button>
     </div>
   </div>
-</aside><script src="shop-accessibility.js"></script><script src="shop-accessibility-dialog-fix.js"></script><script src="shop-category-back.js"></script><script type="module" src="shop-unified-menu.js?v=cellular-footer-3"></script><footer class="footer home-footer"><nav class="home-footer-links" aria-label="קישורי מידע ושירות"><a href="shop.html" data-he="החנות" data-en="Store">החנות</a><a href="index.html#services" data-he="שירותים" data-en="Services">שירותים</a><a href="index.html#gallery" data-he="תמונות" data-en="Gallery">תמונות</a><a href="index.html#contact" data-he="צור קשר" data-en="Contact">צור קשר</a><a href="privacy.html" data-he="מדיניות פרטיות" data-en="Privacy">מדיניות פרטיות</a><a href="terms.html" data-he="תקנון" data-en="Terms">תקנון</a><a href="proaudio-accessibility.html" data-he="נגישות" data-en="Accessibility">נגישות</a><a href="terms.html#cancellation" data-he="ביטול עסקה" data-en="Cancel an order">ביטול עסקה</a></nav><p class="home-footer-copyright" data-he="© כל הזכויות שמורות לאלקטרושופ" data-en="© All rights reserved - Electroshop">© כל הזכויות שמורות לאלקטרושופ</p><p class="site-credit"><span data-he="נבנה על ידי " data-en="Built by ">נבנה על ידי </span><a href="https://www.digital247now.com" target="_blank" rel="noopener">Digital247now.com</a></p></footer></body>
+</aside><script src="shop-accessibility.js"></script><script src="shop-accessibility-dialog-fix.js"></script><script src="shop-category-back.js"></script><script type="module" src="shop-unified-menu.js?v=orders-touch-2"></script><footer class="footer home-footer"><nav class="home-footer-links" aria-label="קישורי מידע ושירות"><a href="shop.html" data-he="החנות" data-en="Store">החנות</a><a href="index.html#services" data-he="שירותים" data-en="Services">שירותים</a><a href="index.html#gallery" data-he="תמונות" data-en="Gallery">תמונות</a><a href="index.html#contact" data-he="צור קשר" data-en="Contact">צור קשר</a><a href="privacy.html" data-he="מדיניות פרטיות" data-en="Privacy">מדיניות פרטיות</a><a href="terms.html" data-he="תקנון" data-en="Terms">תקנון</a><a href="proaudio-accessibility.html" data-he="נגישות" data-en="Accessibility">נגישות</a><a href="terms.html#cancellation" data-he="ביטול עסקה" data-en="Cancel an order">ביטול עסקה</a></nav><p class="home-footer-copyright" data-he="© כל הזכויות שמורות לאלקטרושופ" data-en="© All rights reserved - Electroshop">© כל הזכויות שמורות לאלקטרושופ</p><p class="site-credit"><span data-he="נבנה על ידי " data-en="Built by ">נבנה על ידי </span><a href="https://www.digital247now.com" target="_blank" rel="noopener">Digital247now.com</a></p></footer></body>
 </html>
