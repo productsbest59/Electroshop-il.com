@@ -30,6 +30,43 @@
 <!-- /Electroshop shared branding -->
 <meta name="apple-mobile-web-app-title" content="אלקטרושופ ניהול">
 <meta name="application-name" content="אלקטרושופ ניהול">
+<style>
+@media (max-width:1150px) {
+  .admin-shell, .orders-toolbar > *, #orderList, #orderList * { min-width:0; box-sizing:border-box }
+  .orders-toolbar { grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px }
+  .orders-toolbar #orderSearch { grid-column:1/-1 }
+  .orders-toolbar .date-filter { display:flex; align-items:center; gap:8px; font:15px Arial; color:inherit }
+  .orders-toolbar .date-filter input { flex:1; min-width:0 }
+  .orders-toolbar #orderDate { grid-column:auto; appearance:none; text-align:right }
+  .orders-toolbar :is(input,select), #orderList :is(input,select,textarea) {
+    width:100%; max-width:100%; min-height:46px; font-size:16px; margin:0
+  }
+  .orders-table-head { display:none }
+  #orderList { display:grid; grid-template-columns:minmax(0,1fr); gap:14px!important }
+  #orderList .order-card.compact {
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    gap:13px!important; padding:16px!important; border-radius:14px!important;
+    width:100%; margin:0; overflow-wrap:anywhere
+  }
+  #orderList .order-card.compact > .order-cell { display:block!important; font-size:16px }
+  #orderList .order-cell[data-label]::before { content:attr(data-label); display:block; font-size:13px; color:#c6c6cb; margin-bottom:3px }
+  #orderList .order-cell small, #orderList .customer-delivery, #orderList .order-status { font-size:14px }
+  #orderList .order-cell small { color:#ccc; text-align:right; unicode-bidi:plaintext }
+  .order-number, .order-number + .order-cell, .quick-status-cell, .order-row-actions { grid-column:1/-1 }
+  #orderList .order-row-actions { grid-row:5; gap:20px }
+  #orderList .order-row-actions button { height:46px; width:46px }
+  #orderList .order-toggle { flex:1; font-size:16px; line-height:1.25 }
+  #orderList .order-toggle::after { content:" צפייה בפרטי ההזמנה" }
+  #orderList .order-toggle[aria-expanded=true]::after { content:" סגירת הפרטים" }
+  #orderList .order-details { grid-column:1/-1; margin:0; padding:0 8px 12px }
+  #orderList .order-details :is(.order-controls,.customer-grid,.ordered-items) { grid-template-columns:minmax(0,1fr)!important }
+  #orderList .order-controls > * { grid-column:1/-1!important }
+  #orderList .save-order { min-height:46px; width:100% }
+}
+@media (max-width:560px) {
+  .orders-toolbar { grid-template-columns:minmax(0,1fr) }
+}
+</style>
 </head>
 <body><a class="mobile-brand" href="index.html" aria-label="אלקטרושופ  דף הבית"><img src="images/logo.webp" alt="אלקטרושופ" width="64" height="64" decoding="async"></a>
   <header class="electroshop-header"><a class="electroshop-header-brand" href="index.html" aria-label="אלקטרושופ  דף הבית"><img src="images/logo.webp" alt="לוגו אלקטרושופ" width="96" height="96" decoding="async"><span><strong data-he="אלקטרושופ" data-en="Electroshop">אלקטרושופ</strong><span data-he="מעבדת סלולר ואביזרים" data-en="Phone repairs and accessories">מעבדת סלולר ואביזרים</span></span></a><nav class="electroshop-header-links" aria-label="ניווט ראשי"><a href="index.html" data-he="דף הבית" data-en="Home">דף הבית</a><a href="shop.html" data-he="החנות שלנו" data-en="Our store">החנות שלנו</a></nav><div class="electroshop-header-actions">
@@ -45,7 +82,7 @@
     </div>
     <div class="orders-toolbar">
       <input id="orderSearch" type="search" placeholder="חיפוש לפי מספר הזמנה, שם, טלפון או אימייל">
-      <input id="orderDate" type="date" aria-label="סינון לפי תאריך">
+      <label class="date-filter" style="display:flex;align-items:center;gap:8px"><span>תאריך</span><input id="orderDate" type="date" aria-label="סינון לפי תאריך"></label>
       <select id="paymentFilter"><option value="">כל מצבי התשלום</option><option value="paid">שולם</option><option value="pending">ממתין לתשלום</option><option value="failed">נכשל</option><option value="refunded">הוחזר</option></select>
       <select id="deliveryFilter" aria-label="סינון לפי בחירת הלקוח באופן קבלת ההזמנה"><option value="">כל אופני הקבלה</option><option value="pickup">איסוף עצמי — בחירת הלקוח</option><option value="shipping">משלוח — בחירת הלקוח</option></select>
       <select id="fulfillmentFilter"><option value="">כל מצבי הטיפול</option><option value="new">הזמנה חדשה</option><option value="preparing">בהכנה</option><option value="awaiting_shipment">ממתין למשלוח</option><option value="ready_for_pickup">מוכן לאיסוף</option><option value="collected">נאסף</option><option value="shipped">נשלח</option><option value="delivered">נמסר</option><option value="returning">נשלח בחזרה</option><option value="returned">הוחזר</option><option value="cancelled">בוטל</option></select>
