@@ -32,7 +32,10 @@ export function applyBrandHead(html){
   const key=(attribute(tag,'property')||attribute(tag,'name')).toLowerCase();
   return key==='og:image'||key.startsWith('og:image:')||key==='twitter:card'||key==='twitter:image'||key.startsWith('twitter:image:')||key==='msapplication-tileimage'?'':tag;
  });
- return result.replace(/<\/head\s*>/i,brandHead+'\n</head>');
+ const head=html.includes('href="/shop-admin.webmanifest?')
+  ? brandHead.replace('/site.webmanifest?v='+revision,'/shop-admin.webmanifest?v=1')
+  : brandHead;
+ return result.replace(/<\/head\s*>/i,head+'\n</head>');
 }
 export async function applyBrandMetadata(){
  let changed=0;
