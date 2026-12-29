@@ -26,7 +26,7 @@ const accessibility=link('proaudio-accessibility.html','נגישות','Accessibi
 if(admin){if(!admin.querySelector('a[href="shop-articles-admin.html"]')){const a=link('shop-articles-admin.html','ניהול חדשות ומדריכים','Manage news & guides');a.target='_blank';a.rel='noopener';admin.append(a)}if(!admin.querySelector('a[href="shop-cellular-admin.html"]')){const a=link('shop-cellular-admin.html','סנכרון חבילות סלולר','Sync mobile plans');a.target='_blank';a.rel='noopener';admin.append(a)}nav.append(admin);}
 else{
  const box=document.createElement('div');box.className='admin-menu-links';box.id='adminMenuLinks';box.hidden=true;
- for(const [url,he,english] of [['shop-admin.html','ניהול מוצרים','Manage products'],['shop-articles-admin.html','ניהול חדשות ומדריכים','Manage news & guides'],['shop-cellular-admin.html','סנכרון חבילות סלולר','Sync mobile plans'],['shop-orders.html','מעקב הזמנות','Order tracking']]){const a=link(url,he,english);a.target='_blank';a.rel='noopener';box.append(a);}
+ for(const [url,he,english] of [['shop-admin.html','ניהול מוצרים','Manage products'],['shop-articles-admin.html','ניהול חדשות ומדריכים','Manage news & guides'],['shop-cellular-admin.html','סנכרון חבילות סלולר','Sync mobile plans'],['shop-orders.html?mobile=touch2','מעקב הזמנות','Order tracking']]){const a=link(url,he,english);a.target='_blank';a.rel='noopener';box.append(a);}
  nav.append(box);
  async function auth(){box.hidden=true;try{const s=await getSession();box.hidden=!(s&&await isAdmin(s)===true);}catch{}}
  auth();window.addEventListener('pageshow',auth);window.addEventListener('storage',auth);
