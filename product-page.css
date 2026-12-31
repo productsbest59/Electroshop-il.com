@@ -41,3 +41,14 @@
 #productPage .product-detail-main {object-fit:contain}
 #productPage .product-detail-copy {text-align:start}
 #productStatus {color:white;text-align:center}
+
+.photo-frame{position:relative}
+.photo-frame .photo-arrow{position:absolute;top:50%;transform:translateY(-50%);display:grid;place-items:center;width:44px;height:44px;padding:0;border:1px solid #ffce00;border-radius:50%;background:#101013de;color:#ffda32;box-shadow:0 2px 8px #0005;cursor:pointer}
+.photo-frame .previous{left:8px}
+.photo-frame .next{right:8px}
+.photo-frame .photo-arrow::before{content:"";width:11px;height:11px;border:solid currentColor;border-width:0 3px 3px 0;transform:translateX(-2px) rotate(-45deg)}
+.photo-frame .previous::before{transform:translateX(2px) rotate(135deg)}
+.photo-frame .photo-arrow:hover{background:#171719}
+.photo-frame .photo-arrow:focus-visible{outline:3px solid currentColor;outline-offset:-5px}
+
+.photo-frame .photo-arrow[hidden]{display:none}

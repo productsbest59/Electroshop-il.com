@@ -27,12 +27,14 @@ export async function generateProductPages(origin,categories){
     .replace(/<script(?![^>]*\bsrc=)[^>]*>[\s\S]*?<\/script>/gi,'')
     .replace(/<script[^>]+src="shop-(?:categories|category-back|smartphones|price-safety|category-guide-ui)\.js[^"]*"><\/script>/g,'')
     .replace(/<meta (?:property="og:[^"]+"|name="(?:twitter:[^"]+|description|robots)")[^>]*>|<link rel="canonical"[^>]*>/g,'')
-    .replace('</head>','<link rel="stylesheet" href="product-page.css?v=3"></head>');
+    .replace('shop-store.js?v=layout-1','shop-store.js?v=gallery-1')
+    .replace('</head>','<link rel="stylesheet" href="product-page.css?v=4"><script defer src="shop-product-gallery.js?v=1"></script></head>');
   const urls=[],descriptions=new Set();
   for(const p of [...products,null]){
     const name=clean(p?.nameHe||p?.nameEn||'מוצר'),text=clean(p?.descriptionHe||p?.descriptionEn);
     const url=p?origin+'/'+links[p.id]:'';
-    const image=p?.images?.[0]||'';
+    const photos=p?.images?.filter(Boolean)||[];
+    const image=photos[0]||'';
     const category=p?.categoryKeys?.[0]||p?.category;
     const back=categories.get(category)||(typeof category==='string'&&category?'shop-category.html?category='+encodeURIComponent(category):'shop.html');
     const variants=p?.variants||[],prices=variants.filter(v=>v.available!==false&&+v.price>0).map(v=>+v.price);
@@ -59,8 +61,10 @@ export async function generateProductPages(origin,categories){
 <nav class="product-navigation"><a href="index.html" data-he="דף הבית" data-en="Home">דף הבית</a><a href="shop.html" data-he="כל הקטגוריות" data-en="All categories">כל הקטגוריות</a><a href="${esc(back)}" id="productBack" data-he="חזרה" data-en="Back">חזרה</a></nav>
 <section id="productPage" data-product="${esc(p?.id)}">
 <article class="product-detail-card">
-<div class="product-detail-gallery"><img class="product-detail-main" ${image?'src="'+esc(image)+'"':''} alt="${esc(name)}">
-<div class="product-detail-thumbs"></div>
+<div class="product-detail-gallery"><div class="photo-frame"><img fetchpriority="high" class="product-detail-main" ${image?'src="'+esc(image)+'"':''} alt="${esc(name)}">
+<button type="button" class="photo-arrow previous" aria-label="תמונה קודמת" ${photos.length<2?'hidden':''}></button>
+<button type="button" class="photo-arrow next" aria-label="התמונה הבאה" ${photos.length<2?'hidden':''}></button></div>
+<div class="product-detail-thumbs">${photos.map((src,i)=>`<button type="button" data-detail-image="${i}" class="${i===0?'active':''}"><img loading="lazy" src="${esc(src)}" alt="${esc(name)} ${i+1}"></button>`).join('')}</div>
 <div class="product-detail-video-wrap" style="display:none"><video class="product-detail-video" controls playsinline muted preload="metadata"></video><button class="product-detail-video-preview" type="button" aria-label="הפעלת הווידאו"><img alt=""><span aria-hidden="true">▶</span></button></div></div>
 <div class="product-detail-copy"><h1>${esc(name)}</h1>
 <div class="product-detail-price">${available?(prices.length?'החל מ־':'')+'₪'+price:''}</div>
