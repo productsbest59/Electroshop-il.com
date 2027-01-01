@@ -1,3 +1,4 @@
+import {localImages} from './product-images.mjs';
 import {readFile, writeFile} from 'node:fs/promises';
 import {getProducts} from '../shop-api.js';
 
@@ -22,12 +23,13 @@ export async function generateProductPages(origin,categories){
     links[p.id]=encodeURIComponent('product-'+routes[p.id]+'.html');
   }
   if(process.argv.includes('--save-routes'))return writeFile('tools/product-routes.json',JSON.stringify(routes,null,2)+'\n');
+  await localImages(products);
   await writeFile('shop-product-links.js','window.shopProductLinks='+json(links)+';\n');
   const template=(await readFile('shop-category.html','utf8'))
     .replace(/<script(?![^>]*\bsrc=)[^>]*>[\s\S]*?<\/script>/gi,'')
     .replace(/<script[^>]+src="shop-(?:categories|category-back|smartphones|price-safety|category-guide-ui)\.js[^"]*"><\/script>/g,'')
     .replace(/<meta (?:property="og:[^"]+"|name="(?:twitter:[^"]+|description|robots)")[^>]*>|<link rel="canonical"[^>]*>/g,'')
-    .replace('shop-store.js?v=layout-1','shop-store.js?v=gallery-1')
+    .replace('shop-store.js?v=layout-1','shop-store.js?v=photos-2')
     .replace('</head>','<link rel="stylesheet" href="product-page.css?v=4"><script defer src="shop-product-gallery.js?v=1"></script></head>');
   const urls=[],descriptions=new Set();
   for(const p of [...products,null]){
@@ -39,7 +41,7 @@ export async function generateProductPages(origin,categories){
     const back=categories.get(category)||(typeof category==='string'&&category?'shop-category.html?category='+encodeURIComponent(category):'shop.html');
     const variants=p?.variants||[],prices=variants.filter(v=>v.available!==false&&+v.price>0).map(v=>+v.price);
     const price=prices.length?Math.min(...prices):Number(p?.price);
-    const available=price>0&&(!variants.length||prices.length>0);
+    const available=price>0&&(!variants.length||variants.some(v=>p.sku?.startsWith('PELEPHONE-')?v.available===true:v.available!==false));
     const title=name+' | אלקטרושופ';
     let desc=(text.startsWith(name)?text:name+' – '+text).trim();
     if(desc.length<75)desc+=' | תמונות, פרטים ומחיר באתר אלקטרושופ'+(p?.pickupOnly?' · איסוף עצמי בלבד':'');
@@ -49,6 +51,7 @@ export async function generateProductPages(origin,categories){
     const schema={'@context':'https://schema.org','@type':'Product',name,url,description:text||desc,sku:p?.sku,
       image:p?.images?.filter(Boolean).map(src=>new URL(src,origin).href),
       offers:price>0?{'@type':'Offer',price,priceCurrency:'ILS',url,availability:'https://schema.org/'+(available?'InStock':'OutOfStock')}:undefined};
+    if(p&&schema.image?.length)schema.mainEntityOfPage={'@type':'WebPage','@id':url,url,primaryImageOfPage:{'@type':'ImageObject',url:schema.image[0]}};
     const head=`<title>${esc(title)}</title>`+(p?`
 <meta name="description" content="${esc(desc)}">
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -56,6 +59,7 @@ export async function generateProductPages(origin,categories){
 <meta property="og:type" content="product"><meta property="og:url" content="${url}">
 <meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}">
 <meta property="og:image" content="${esc(schema.image?.[0])}">
+<script type="application/json" id="pagePhotos">${JSON.stringify(p.imageMap).replaceAll('<','\\u003c')}</script>
 <script type="application/ld+json">${json(schema)}</script>`:'<meta name="robots" content="noindex,follow">');
     const main=`<main class="shop-shell">
 <nav class="product-navigation"><a href="index.html" data-he="דף הבית" data-en="Home">דף הבית</a><a href="shop.html" data-he="כל הקטגוריות" data-en="All categories">כל הקטגוריות</a><a href="${esc(back)}" id="productBack" data-he="חזרה" data-en="Back">חזרה</a></nav>
@@ -72,7 +76,7 @@ export async function generateProductPages(origin,categories){
 <button class="button product-detail-add" type="button" disabled>טוען אפשרויות רכישה…</button><div class="product-description">${esc(text)}</div></div></article></section>
 <p id="productStatus" role="status"></p></main>`;
     await writeFile(p?decodeURIComponent(links[p.id]):'shop-product.html',template.replace(/<title>.*?<\/title>/,()=>head).replace(/<main\b[\s\S]*?<\/main>/,()=>main));
-    if(p)urls.push({loc:url,priority:'0.8',changefreq:'weekly'});
+    if(p)urls.push({loc:url,images:schema.image,priority:'0.8',changefreq:'weekly'});
   }
   console.log(products.length,'products,',descriptions.size-1,'unique descriptions');
   return urls;

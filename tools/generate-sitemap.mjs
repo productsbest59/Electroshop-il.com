@@ -21,7 +21,7 @@ const staticSeo=new Map([
 ]);
 const xml=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const date=value=>value?new Date(value).toISOString().slice(0,10):'';
-const entry=({loc,lastmod,changefreq,priority})=>`  <url><loc>${xml(loc)}</loc>${lastmod?`<lastmod>${lastmod}</lastmod>`:''}${changefreq?`<changefreq>${changefreq}</changefreq>`:''}${priority?`<priority>${priority}</priority>`:''}</url>`;
+const entry=({loc,images=[],lastmod,changefreq,priority})=>`  <url><loc>${xml(loc)}</loc>${lastmod?`<lastmod>${lastmod}</lastmod>`:''}${changefreq?`<changefreq>${changefreq}</changefreq>`:''}${priority?`<priority>${priority}</priority>`:''}${[...new Set(images.filter(Boolean))].map(src=>`<image:image><image:loc>${xml(new URL(src,origin).href)}</image:loc></image:image>`).join('')}</url>`;
 
 async function rows(table,query){const response=await fetch(`${supabase}/rest/v1/${table}?${query}`,{headers});if(!response.ok)throw new Error(`${table}: ${response.status} ${await response.text()}`);return response.json()}
 function gitDate(file){try{return execFileSync('git',['log','-1','--format=%cs','--',file],{encoding:'utf8'}).trim()}catch{return ''}}
@@ -37,6 +37,6 @@ const categoryUrls=categories.map(category=>({loc:fixedCategoryPages.has(categor
 const articleUrls=publishedArticles.map(article=>({loc:`${origin}/${articlePage(article.slug)}`,lastmod:date(article.updated_at||article.published_at),changefreq:'monthly',priority:'0.7'}));
 const productUrls=await generateProductPages(origin,fixedCategoryPages);
 const unique=new Map();for(const item of [...staticUrls,...categoryUrls,...productUrls,{loc:`${origin}/shop-news.html`,changefreq:'weekly',priority:'0.8'},...articleUrls])unique.set(item.loc,item);
-const output=`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[...unique.values()].sort((a,b)=>a.loc.localeCompare(b.loc)).map(entry).join('\n')}\n</urlset>\n`;
+const output=`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[...unique.values()].sort((a,b)=>a.loc.localeCompare(b.loc)).map(entry).join('\n')}\n</urlset>\n`;
 await writeFile('sitemap.xml',output,'utf8');
 console.log(`Generated sitemap.xml with ${unique.size} URLs: ${staticUrls.length} static, ${categoryUrls.length} categories, ${articleUrls.length} articles.`);

@@ -3,7 +3,8 @@ const productsEl=document.querySelector('#storeProducts')||document.querySelecto
 const CART_KEY='electroshop_new_store_cart_v2',RATE_KEY='electroshop_usd_ils_rate';let catalogReady=false,catalogFailed=false,products=[],cart=readSharedCart(),language=localStorage.getItem('electroshop_store_language')||'he',usdRate=Number(localStorage.getItem(RATE_KEY))||null,promotionEnabled=false;
 function readSharedCart(){try{const value=JSON.parse(localStorage.getItem('electroshop_new_store_cart_v2')||'{}');return value&&typeof value==='object'&&!Array.isArray(value)?value:{}}catch{return {}}}
 import('./shop-api.js?v=media-webp-1').then(api=>api.getProducts()).then(remote=>{
-  products=remote.map(mergeProductSizes);catalogReady=true;document.dispatchEvent(new CustomEvent('electroshop-catalog-ready',{detail:remote}));
+  const pagePhotos=JSON.parse(document.getElementById('pagePhotos')?.textContent||'{}');
+  products=remote.map(p=>mergeProductSizes({...p,images:(p.images||[]).map(src=>pagePhotos[src]||src)}));catalogReady=true;document.dispatchEvent(new CustomEvent('electroshop-catalog-ready',{detail:remote}));
   // Preserve baskets created in the earlier preview when the real catalog starts.
   cart=readSharedCart();const preview=ElectroshopCatalog.get(),migrated={};
   for(const [key,item] of Object.entries(cart)){
@@ -15,6 +16,7 @@ import('./shop-api.js?v=media-webp-1').then(api=>api.getProducts()).then(remote=
 }).catch(()=>{catalogReady=true;catalogFailed=true;renderProducts();renderCart()});
 window.addEventListener('storage',event=>{if(event.key===CART_KEY){cart=readSharedCart();renderCart()}});
 window.addEventListener('pageshow',()=>{cart=readSharedCart();renderCart()});
+
 import('./shop-api.js?v=media-webp-1').then(api=>api.getPromotionSettings()).then(settings=>{promotionEnabled=settings.enabled;renderCart()}).catch(()=>{promotionEnabled=false;renderCart()});
 const languageButton=document.querySelector('#langToggle');
 document.querySelector('#checkout').addEventListener('click',e=>{e.stopImmediatePropagation();location.href='shop-checkout.html'},true);
