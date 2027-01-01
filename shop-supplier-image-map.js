@@ -230,5 +230,19 @@ export const supplierImageMap={
   "https://www.pelephone.co.il/ds/uploadedimages/08_2026/Galaxy-S26-FE_Graphite.png": "images/smartphones-source/75ef4deccf3b-Galaxy-S26-FE_Graphite.webp",
   "https://www.pelephone.co.il/ds/uploadedimages/08_2026/Galaxy-S26-FE_Pistachio.png": "images/smartphones-source/11654f89275c-Galaxy-S26-FE_Pistachio.webp",
   "https://www.pelephone.co.il/ds/uploadedimages/08_2026/Xiaomi-Redmi-17-4G_black.png": "images/smartphones-source/64895eb0b9c1-Xiaomi-Redmi-17-4G_black.webp",
-  "https://www.pelephone.co.il/ds/uploadedimages/08_2026/Xiaomi-Redmi-17-4G_black-2.png": "images/smartphones-source/52496453523b-Xiaomi-Redmi-17-4G_black-2.webp"
+  "https://www.pelephone.co.il/ds/uploadedimages/08_2026/Xiaomi-Redmi-17-4G_black-2.png": "images/smartphones-source/52496453523b-Xiaomi-Redmi-17-4G_black-2.webp",
+  "https://www.pelephone.co.il/ds/uploadedimages/09_2026/iPhone_18_0001_PRO-BLUE.png": "images/smartphones-source/26ad36986387-iPhone_18_0001_PRO-BLUE.png",
+  "https://www.pelephone.co.il/ds/uploadedimages/09_2026/iPhone_18_0002_PRO-SILVER.png": "images/smartphones-source/ee5b95ddf607-iPhone_18_0002_PRO-SILVER.png",
+  "https://www.pelephone.co.il/ds/uploadedimages/09_2026/iPhone_18_0003_PRO-BLACK.png": "images/smartphones-source/e2cef0831521-iPhone_18_0003_PRO-BLACK.png",
+  "https://www.pelephone.co.il/ds/uploadedimages/09_2026/iPhone_18_0000_PRO-CHERRY.png": "images/smartphones-source/edda050bca53-iPhone_18_0000_PRO-CHERRY.png",
+  "https://www.pelephone.co.il/ds/uploadedimages/09_2026/iPhone_18_0004_PRO-MAX-CHERRY.png": "images/smartphones-source/f8e7c772427d-iPhone_18_0004_PRO-MAX-CHERRY.png",
+  "https://www.pelephone.co.il/ds/uploadedimages/09_2026/iPhone_18_0007_PRO-MAX-BLACK.png": "images/smartphones-source/a0133d45656b-iPhone_18_0007_PRO-MAX-BLACK.png",
+  "https://www.pelephone.co.il/ds/uploadedimages/09_2026/iPhone_18_0006_PRO-MAX-SILVER.png": "images/smartphones-source/69d725dd4438-iPhone_18_0006_PRO-MAX-SILVER.png",
+  "https://www.pelephone.co.il/ds/uploadedimages/09_2026/iPhone_18_0005_PRO-MAX-BLUE.png": "images/smartphones-source/db145e95faa5-iPhone_18_0005_PRO-MAX-BLUE.png",
+  "https://www.pelephone.co.il/ds/uploadedimages/10_2026/Galaxy-A18_Silver.png": "images/smartphones-source/1031c6ab0235-Galaxy-A18_Silver.png",
+  "https://www.pelephone.co.il/ds/uploadedimages/10_2026/Galaxy-A18_Black.png": "images/smartphones-source/009527dea375-Galaxy-A18_Black.png",
+  "https://www.pelephone.co.il/ds/uploadedimages/10_2026/Galaxy-A18_Light-Blue.png": "images/smartphones-source/23e41fcd6692-Galaxy-A18_Light-Blue.png",
+  "https://www.pelephone.co.il/ds/uploadedimages/11_2026/Galaxy-A08_LTE-DarkBlue.png": "images/smartphones-source/8d1797b6fc34-Galaxy-A08_LTE-DarkBlue.png",
+  "https://www.pelephone.co.il/ds/uploadedimages/11_2026/Galaxy-A08_LTE-green.png": "images/smartphones-source/a47029fafd70-Galaxy-A08_LTE-green.png",
+  "https://www.pelephone.co.il/ds/uploadedimages/11_2026/Galaxy-A08_LTE-silver.png": "images/smartphones-source/c27a0156ace9-Galaxy-A08_LTE-silver.png"
 };
